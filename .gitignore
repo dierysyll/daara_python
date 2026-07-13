@@ -1,0 +1,17 @@
+# Environnement virtuel
+venv/
+.venv/
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# Fichiers PyCharm
+.idea/
+
+# Base SQLite locale (si utilisée pour des tests)
+instance/
+*.db
+
+# Variables d'environnement locales
+.env
