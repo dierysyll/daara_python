@@ -12,6 +12,5 @@ class Classe(BaseModel):
         db.String(50), db.ForeignKey("maitres.matricule"), nullable=False
     )
 
-    # À activer lorsque le modèle Talibe sera présent dans l'application
     # Une classe regroupe plusieurs talibés
-    # talibes = db.relationship("Talibe", backref="classe", lazy=True)
+    talibes = db.relationship("Talibe", backref="classe", lazy=True)

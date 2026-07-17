@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{% if progression %}Modifier{% else %}Ajouter{% endif %} une progression</h1>
+
+<form method="post" class="col-md-6">
+  {{ form.hidden_tag() }}
+
+  {% if form.errors %}
+  <div class="alert alert-danger">
+    <ul class="mb-0">
+      {% for champ, erreurs in form.errors.items() %}
+        {% for erreur in erreurs %}
+          <li>{{ form[champ].label.text }} : {{ erreur }}</li>
+        {% endfor %}
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <div class="mb-3">
+    {{ form.talibe_matricule.label(class="form-label") }}
+    {{ form.talibe_matricule(class="form-select") }}
+  </div>
+  <div class="mb-3">
+    {{ form.sourate.label(class="form-label") }}
+    {{ form.sourate(class="form-control") }}
+  </div>
+  <div class="mb-3">
+    {{ form.nombre_versets.label(class="form-label") }}
+    {{ form.nombre_versets(class="form-control") }}
+  </div>
+  <div class="mb-3">
+    {{ form.date_evaluation.label(class="form-label") }}
+    {{ form.date_evaluation(class="form-control", type="date") }}
+  </div>
+  <div class="mb-3">
+    {{ form.observations.label(class="form-label") }}
+    {{ form.observations(class="form-control", rows="3") }}
+  </div>
+
+  {{ form.submit(class="btn btn-primary") }}
+  <a href="{{ url_for('progressions.lister') }}" class="btn btn-secondary">Annuler</a>
+</form>
+{% endblock %}

@@ -85,11 +85,10 @@ def supprimer(code):
         classe = db.session.get(Classe, code)
         if not classe:
             raise ClasseIntrouvableException(code)
-        # À activer lorsque la relation classe.talibes sera disponible
-        # if classe.talibes:
-        #     raise SuppressionImpossibleException(
-        #         "Suppression impossible : cette classe contient au moins un talibé."
-        #     )
+        if classe.talibes:
+            raise SuppressionImpossibleException(
+                "Suppression impossible : cette classe contient au moins un talibé."
+            )
         db.session.delete(classe)
         db.session.commit()
         flash("Classe supprimée.", "success")
