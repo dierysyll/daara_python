@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{% if maitre %}Modifier{% else %}Ajouter{% endif %} un maître</h1>
+
+<form method="post" class="col-md-6">
+  {{ form.hidden_tag() }}
+
+  {% if form.errors %}
+  <div class="alert alert-danger">
+    <ul class="mb-0">
+      {% for champ, erreurs in form.errors.items() %}
+        {% for erreur in erreurs %}
+          <li>{{ form[champ].label.text }} : {{ erreur }}</li>
+        {% endfor %}
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <div class="mb-3">
+    {{ form.matricule.label(class="form-label") }}
+    {{ form.matricule(class="form-control", readonly=(maitre is not none)) }}
+  </div>
+  <div class="mb-3">
+    {{ form.prenom.label(class="form-label") }}
+    {{ form.prenom(class="form-control") }}
+  </div>
+  <div class="mb-3">
+    {{ form.nom.label(class="form-label") }}
+    {{ form.nom(class="form-control") }}
+  </div>
+  <div class="mb-3">
+    {{ form.telephone.label(class="form-label") }}
+    {{ form.telephone(class="form-control") }}
+  </div>
+
+  {{ form.submit(class="btn btn-primary") }}
+  <a href="{{ url_for('maitres.lister') }}" class="btn btn-secondary">Annuler</a>
+</form>
+{% endblock %}
