@@ -13,20 +13,17 @@ def create_app(config_name="development"):
     csrf.init_app(app)
 
     # Import des modèles pour que Flask-Migrate les connaisse
-    from app.models import maitre  # noqa: F401
-    # L'import du modèle classe sera ajouté avec l'entité Classe
+    from app.models import maitre, classe  # noqa: F401
     # Les imports talibe et progression seront ajoutés avec ces entités
 
     # Enregistrement des Blueprints (contrôleurs)
     from app.views.main import bp_main
     from app.views.maitre import bp_maitres
+    from app.views.classe import bp_classes
 
     app.register_blueprint(bp_main)
     app.register_blueprint(bp_maitres)
-
-    # Le blueprint Classe sera enregistré ici
-    # from app.views.classe import bp_classes
-    # app.register_blueprint(bp_classes)
+    app.register_blueprint(bp_classes)
 
     # Les blueprints Talibé et Progression seront enregistrés ici
     # from app.views.talibe import bp_talibes

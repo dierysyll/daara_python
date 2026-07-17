@@ -10,6 +10,5 @@ class Maitre(BaseModel):
     nom = db.Column(db.String(100), nullable=False)
     telephone = db.Column(db.String(20))
 
-    # À activer lorsque le modèle Classe sera présent dans l'application
     # Un maître encadre plusieurs classes
-    # classes = db.relationship("Classe", backref="maitre", lazy=True)
+    classes = db.relationship("Classe", backref="maitre", lazy=True)

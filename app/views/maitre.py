@@ -75,11 +75,10 @@ def supprimer(matricule):
         maitre = db.session.get(Maitre, matricule)
         if not maitre:
             raise MaitreIntrouvableException(matricule)
-        # À activer lorsque la relation maitre.classes sera disponible
-        # if maitre.classes:
-        #     raise SuppressionImpossibleException(
-        #         "Suppression impossible : ce maître encadre au moins une classe."
-        #     )
+        if maitre.classes:
+            raise SuppressionImpossibleException(
+                "Suppression impossible : ce maître encadre au moins une classe."
+            )
         db.session.delete(maitre)
         db.session.commit()
         flash("Maître supprimé.", "success")
