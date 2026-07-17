@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Bienvenue</h1>
+<p>Application de gestion d'une daara : maîtres, classes, talibés et progressions.</p>
+<div class="row g-3">
+  <div class="col-md-3"><a class="btn btn-outline-primary w-100" href="{{ url_for('maitres.lister') }}">Maîtres</a></div>
+  <div class="col-md-3"><a class="btn btn-outline-primary w-100" href="{{ url_for('classes.lister') }}">Classes</a></div>
+  <div class="col-md-3"><a class="btn btn-outline-primary w-100" href="{{ url_for('talibes.lister') }}">Talibés</a></div>
+  <div class="col-md-3"><a class="btn btn-outline-primary w-100" href="{{ url_for('progressions.lister') }}">Progressions</a></div>
+</div>
+{% endblock %}

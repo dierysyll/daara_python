@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Progressions</h1>
+
+<form method="get" class="row g-2 mb-3 align-items-center">
+  <div class="col-auto">
+    <select name="talibe" class="form-select">
+      <option value="">-- Tous les talibés --</option>
+      {% for t in talibes %}
+      <option value="{{ t.matricule }}" {% if t.matricule == talibe_matricule %}selected{% endif %}>{{ t.prenom }} {{ t.nom }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-primary" type="submit">Filtrer</button>
+    <a href="{{ url_for('progressions.lister') }}" class="btn btn-secondary">Réinitialiser</a>
+    <a href="{{ url_for('progressions.exporter', talibe=talibe_matricule) }}" class="btn btn-success">Exporter CSV</a>
+    <a href="{{ url_for('progressions.creer') }}" class="btn btn-outline-primary">Ajouter</a>
+  </div>
+</form>
+
+<table class="table table-striped align-middle">
+  <thead>
+    <tr>
+      <th>Talibé</th><th>Sourate</th><th>Versets</th><th>Date</th><th>Observations</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in progressions %}
+    <tr>
+      <td>{{ p.talibe.prenom }} {{ p.talibe.nom }}</td>
+      <td>{{ p.sourate }}</td>
+      <td>{{ p.nombre_versets }}</td>
+      <td>{{ p.date_evaluation or "" }}</td>
+      <td>{{ p.observations or "" }}</td>
+      <td>
+        <a href="{{ url_for('progressions.modifier', id=p.id) }}">Modifier</a>
+        <form method="post" action="{{ url_for('progressions.supprimer', id=p.id) }}" class="d-inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-link text-danger p-0" onclick="return confirm('Supprimer cette progression ?')">Supprimer</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="text-muted">Aucune progression trouvée.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
